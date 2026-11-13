@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Graduação & Confraternização | CT GBoxe Thai</title>
+  <meta name="description" content="Graduação de Muay Thai e Confraternização CT GBoxe Thai - 13 de Dezembro, evento em chácara.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { gred: '#FF0A0A', gred2: '#C00000', gblue: '#2B35E8', gsky: '#4FC3F7' },
+        fontFamily: { display: ['Barlow Condensed', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+      } }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { --red:#FF0A0A; --blue:#2B35E8; }
+    *{ box-sizing:border-box; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body { background:#000; font-family:'Inter',sans-serif; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+
+    /* Títulos fluidos: nunca estouram no celular */
+    .h-hero { font-size:clamp(3rem, 15vw, 6.5rem); line-height:.9; font-weight:800; letter-spacing:-.5px; }
+    .font-display{ font-weight:800; }
+    .h-sec  { font-size:clamp(2.2rem, 10vw, 3.75rem); line-height:1; }
+
+    .hero {
+      background:
+        radial-gradient(60% 45% at 50% 22%, rgba(255,10,10,.28), transparent 70%),
+        radial-gradient(50% 35% at 50% 100%, rgba(43,53,232,.25), transparent 70%),
+        #000;
+    }
+    .grain::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.08;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    .logo-wrap{ width:min(18vw,72px); margin-inline:auto; position:relative; }
+    .logo-wrap img{ display:block; width:100%; height:auto; filter:drop-shadow(0 4px 16px rgba(255,10,10,.35)); }
+    /* Margem lateral maior no mobile */
+    @media (max-width:640px){ .px-4{ padding-left:1.5rem !important; padding-right:1.5rem !important; } }
+
+    .slash{ height:6px; background:linear-gradient(90deg,var(--red) 0 60%,#fff 60% 64%,var(--blue) 64%); transform:skewX(-20deg); }
+    .tag{ clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); }
+
+    .btn{ min-height:56px; display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:14px; font-weight:800; transition:transform .15s, background .2s, box-shadow .2s; }
+    .btn:active{ transform:scale(.97); }
+    .btn-red{ background:var(--red); box-shadow:0 10px 30px -10px rgba(255,10,10,.8); }
+    .btn-red:hover{ background:#d40000; }
+
+    @keyframes pulseRing{ 0%{box-shadow:0 0 0 0 rgba(255,10,10,.7)} 70%{box-shadow:0 0 0 20px rgba(255,10,10,0)} 100%{box-shadow:0 0 0 0 rgba(255,10,10,0)} }
+    .pulse{ animation:pulseRing 1.8s infinite; }
+    @keyframes floaty{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .floaty{ animation:floaty 4s ease-in-out infinite; }
+
+    /* Switch de pacote */
+    .seg{ display:grid; grid-template-columns:1fr 1fr; background:#111; border:1px solid #262626; border-radius:16px; padding:5px; position:relative; }
+    .seg button{ position:relative; z-index:1; min-height:52px; font-weight:800; font-size:.9rem; line-height:1.15; padding:.4rem .5rem; color:#a3a3a3; transition:color .25s; }
+    .seg button[aria-pressed="true"]{ color:#fff; }
+    .seg .pill{ position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:12px; background:var(--red); transition:transform .3s cubic-bezier(.4,1.4,.6,1); }
+    .seg[data-pkg="1"] .pill{ transform:translateX(100%); background:linear-gradient(135deg,var(--red),#b30000); }
+
+    .row{ display:grid; grid-template-columns:72px 1fr auto; align-items:center; gap:12px; padding:14px 4px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .row:last-child{ border-bottom:0; }
+    .price{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:2rem; line-height:1; letter-spacing:.5px; }
+    .price.flash{ animation:flash .45s; }
+    @keyframes flash{ 0%{opacity:0; transform:translateY(6px)} 100%{opacity:1; transform:none} }
+
+    svg.lucide{ width:1.15em; height:1.15em; stroke-width:1.75; flex-shrink:0; display:inline-block; vertical-align:-.15em; }
+    .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s, transform .7s; }
+    .reveal.show{ opacity:1; transform:none; }
+    @media (prefers-reduced-motion:reduce){ .pulse,.floaty{animation:none} .reveal{opacity:1;transform:none} }
+  </style>
+</head>
+<body class="text-white antialiased">
+
+  <!-- HERO -->
+  <header class="hero grain relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 pt-6 pb-14 sm:pt-10 sm:pb-20 text-center">
+      <div class="logo-wrap floaty">
+        <img src="logo.png" alt="Logo CT GBoxe Muay Thai">
+      </div>
+
+      <div class="tag inline-block bg-gred px-5 py-1.5 mt-6text-[11px] sm:text-sm font-extrabold uppercase tracking-[.2em]">
+        Evento Oficial · Muay Thai
+      </div>
+
+      <h1 class="h-hero font-display uppercase mt-5">
+        Graduação<br>
+        <span class="text-gred text-[.6em] tracking-wide">&amp; Confraternização</span>
+      </h1>
+      <p class="font-display uppercase tracking-[.25em] text-white/80 text-base sm:text-xl mt-3">CT GBoxe Thai</p>
+
+      <div class="mt-7 mx-auto max-w-md grid grid-cols-2 gap-2.5">
+        <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2">
+          <p class="font-display text-4xl leading-none text-gred">13</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-white/70 mt-1">de Dezembro</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2 flex flex-col items-center justify-center">
+          <i data-lucide="trees" class="lucide-i text-3xl text-gsky leading-none"></i>
+          <p class="text-xs font-bold uppercase tracking-widest text-white/70 mt-1">Evento em Chácara</p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col gap-3 max-w-md mx-auto">
+        <a href="#valores" class="btn btn-red w-full text-lg uppercase tracking-wide"><i data-lucide="tag" class="lucide-i text-xl"></i> Ver valores</a>
+        <a href="#pix" class="btn w-full text-base uppercase tracking-wide border-2 border-white/15 hover:border-gblue"><i data-lucide="qr-code" class="lucide-i text-xl"></i> Fiz a inscrição e quero pagar</a>
+      </div>
+    </div>
+    <div class="slash"></div>
+  </header>
+
+  <main>
+    <!-- EVENTO -->
+    <section class="px-4 py-14 sm:py-20 max-w-5xl mx-auto reveal">
+      <p class="text-center text-gred font-extrabold uppercase tracking-[.25em] text-xs">Um dia especial</p>
+      <h2 class="h-sec font-display uppercase text-center mt-2">Como vai ser</h2>
+
+      <ol class="mt-8 space-y-3 max-w-2xl mx-auto">
+        <li class="flex gap-4 rounded-2xl bg-gradient-to-r from-gred/15 to-transparent border border-gred/30 p-4">
+          <span class="font-display text-3xl text-gred w-8 shrink-0">01</span>
+          <div>
+            <h3 class="font-extrabold text-lg">Cerimônia de Graduação</h3>
+            <p class="text-white/65 text-[15px] mt-0.5 leading-relaxed">Entrega oficial dos <b class="text-white">Prajieds</b> para quem conquistou o novo grau.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl bg-gradient-to-r from-gblue/20 to-transparent border border-gblue/40 p-4">
+          <span class="font-display text-3xl text-gsky w-8 shrink-0">02</span>
+          <div>
+            <h3 class="font-extrabold text-lg">Confraternização na Chácara</h3>
+            <p class="text-white/65 text-[15px] mt-0.5 leading-relaxed">Dia de lazer e <b class="text-white">churrasco</b> com toda a família GBoxe.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="mt-6 max-w-2xl mx-auto rounded-2xl bg-gred p-4 sm:p-5 flex gap-3 items-center shadow-[0_15px_40px_-15px_rgba(255,10,10,.8)]">
+        <i data-lucide="alarm-clock" class="lucide-i text-4xl shrink-0"></i>
+        <div>
+          <p class="font-extrabold text-base sm:text-lg leading-tight uppercase">Pagamento até 05/12</p>
+          <p class="text-white/90 text-sm mt-0.5">Se quiser já ir pagando até o dia, pode!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALORES -->
+    <section id="valores" class="px-4 py-14 sm:py-20 bg-[#070707] border-y border-white/5 scroll-mt-2">
+      <div class="max-w-xl mx-auto reveal">
+        <p class="text-center text-gred font-extrabold uppercase tracking-[.25em] text-xs">Escolha seu pacote</p>
+        <h2 class="h-sec font-display uppercase text-center mt-2">Valores</h2>
+
+        <div class="seg mt-7" id="seg" data-pkg="1" role="group" aria-label="Pacote">
+          <span class="pill"></span>
+          <button type="button" data-i="0" aria-pressed="false">Só<br>Graduação</button>
+          <button type="button" data-i="1" aria-pressed="true">Graduação<br>+ Lazer</button>
+        </div>
+
+        <article class="mt-4 rounded-3xl border-2 border-gred/70 bg-gradient-to-b from-gred/10 to-black p-4 sm:p-6" id="card">
+          <div id="pkgInfo"></div>
+          <div class="mt-3" id="rows"></div>
+        </article>
+
+        <!-- Acompanhante -->
+        <div class="mt-5 rounded-3xl border-2 border-gblue bg-gradient-to-br from-gblue/25 to-black p-5">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-gblue flex items-center justify-center"><i data-lucide="users" class="lucide-i text-2xl"></i></span>
+            <div class="min-w-0">
+              <p class="font-extrabold text-lg leading-tight">Vai levar familiar?</p>
+              <p class="text-white/70 text-sm">por acompanhante</p>
+            </div>
+            <p class="ml-auto font-display text-3xl whitespace-nowrap"><span class="text-base text-white/60">R$</span> 40</p>
+          </div>
+          <p class="text-white/65 text-sm mt-3">Taxa exclusiva para organização das comidas.</p>
+          <div class="mt-4 rounded-xl bg-black/60 border border-gsky/40 p-3.5 flex gap-3 items-start">
+            <i data-lucide="megaphone" class="lucide-i text-2xl text-gsky shrink-0"></i>
+            <p class="text-sm leading-relaxed"><b class="text-gsky uppercase">Atenção:</b> é <b>obrigatório avisar</b> que vai levar familiar e <b>quantas pessoas</b>, pra gente organizar a comida certinho. Some <b>R$ 40 por pessoa</b> no seu PIX.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIX -->
+    <section id="pix" class="px-4 py-14 sm:py-20 reveal scroll-mt-2">
+      <div class="max-w-xl mx-auto">
+        <p class="text-center text-gred font-extrabold uppercase tracking-[.25em] text-xs">Passo 1</p>
+        <h2 class="h-sec font-display uppercase text-center mt-2">Pague no PIX</h2>
+
+        <div class="mt-7 rounded-3xl bg-white/[.04] border border-white/10 p-4 sm:p-6">
+          <p class="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-widest">
+            <i data-lucide="qr-code" class="lucide-i text-xl text-[#32BCAD]"></i> Chave PIX · E-mail
+          </p>
+          <div class="mt-3 rounded-2xl bg-black border border-white/15 px-4 py-4 text-center">
+            <p id="pixKey" class="font-bold text-[clamp(1rem,4.8vw,1.35rem)] break-all select-all">ctgbocethai@gmail.com</p>
+          </div>
+          <button id="copyBtn" type="button" class="btn btn-red w-full mt-3 text-lg uppercase tracking-wide">
+            <i data-lucide="copy" class="lucide-i text-xl" id="copyIcon"></i> <span id="copyLabel">Copiar PIX</span>
+          </button>
+          <p class="mt-4 text-white/50 text-sm text-center">Guarde o comprovante</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSCRIÇÃO -->
+    <section id="inscricao" class="hero grain relative overflow-hidden px-4 py-16 sm:py-24 text-center reveal">
+      <div class="max-w-xl mx-auto relative z-10">
+        <p class="text-gred font-extrabold uppercase tracking-[.25em] text-xs">Passo 2</p>
+        <h2 class="h-sec font-display uppercase mt-2">Faça sua inscrição</h2>
+        <p class="mt-3 text-white/70">Depois de pagar, preencha o formulário oficial pra confirmar sua graduação.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSftLumen7WIU-eK-Pkt8BY2SNYR5gsKepOCpdUq4oJ6pQScdA/viewform?usp=sharing&ouid=116738193369045314984"
+           target="_blank" rel="noopener"
+           class="btn btn-red pulse w-full mt-8 min-h-[68px] px-5 text-base sm:text-xl uppercase tracking-wide leading-tight">
+          <i data-lucide="clipboard-list" class="lucide-i text-2xl shrink-0"></i> Preencher Formulário de Graduação
+        </a>
+        <p class="mt-5 text-white/50 text-sm"><i data-lucide="users" class="lucide-i "></i> Vai levar familiar? Não esquece de avisar!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-4 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-center border-t border-white/10">
+    <img src="logo.png" alt="" class="w-10 h-auto mx-auto opacity-90">
+    <a href="https://www.ctgboxethai.com.br/" target="_blank" rel="noopener" class="btn mt-4 px-5 text-white/80 hover:text-gred font-semibold">
+      <i data-lucide="globe" class="lucide-i "></i> ctgboxethai.com.br
+    </a>
+    <p class="mt-3 text-white/40 text-xs">© 2026 CT GBoxe Thai - Todos os direitos reservados.</p>
+  </footer>
+
+  <div id="toast" class="fixed left-1/2 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] -translate-x-1/2 translate-y-32 opacity-0 transition-all duration-300 z-50 px-6 py-3.5 rounded-2xl bg-white text-black font-extrabold shadow-2xl flex items-center gap-2 pointer-events-none whitespace-nowrap">
+    <i data-lucide="circle-check" class="lucide-i text-green-600 text-2xl"></i> Copiado!
+  </div>
+
+  <script>
+    const R = '#FF0A0A', W = '#F5F5F5', SKY = '#4FC3F7', NAVY = '#1A237E';
+    const graus = [
+      { n: '2º Grau', c: 'Vermelho e Branco', cores: [R, W] },
+      { n: '3º Grau', c: 'Vermelho', cores: [R] },
+      { n: '4º Grau', c: 'Vermelho e Azul Claro', cores: [R, SKY] },
+      { n: '5º Grau', c: 'Azul Claro', cores: [SKY] },
+      { n: '6º Grau', c: 'Azul Claro e Azul Escuro', cores: [SKY, NAVY] },
+    ];
+    const pacotes = [
+      { inclui: false, titulo: 'Apenas a Graduação', desc: 'Não inclui churrasco / lazer', precos: [250, 290, 320, 350, 390] },
+      { inclui: true, titulo: 'Graduação + Dia de Lazer', desc: 'Inclui confraternização e comida', precos: [280, 320, 350, 380, 420] },
+    ];
+
+    // Prajied (braçadeira trançada) em SVG
+    function prajied([a, b], id) {
+      const b2 = b || 'rgba(0,0,0,.28)';
+      return `<svg viewBox="0 0 80 56" width="72" height="50" aria-hidden="true">
+        <path d="M60 34 q8 10 4 20" stroke="${a}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M60 34 q8 10 4 20" stroke="${b2}" stroke-width="5" fill="none" stroke-dasharray="4 4"/>
+        <ellipse cx="38" cy="24" rx="30" ry="15" stroke="${a}" stroke-width="9" fill="none"/>
+        <ellipse cx="38" cy="24" rx="30" ry="15" stroke="${b2}" stroke-width="9" fill="none" stroke-dasharray="6 6"/>
+        <ellipse cx="38" cy="24" rx="30" ry="15" stroke="rgba(255,255,255,.25)" stroke-width="1.5" fill="none" transform="translate(0 -3)"/>
+        <circle cx="60" cy="34" r="5" fill="${a}" stroke="rgba(0,0,0,.4)"/>
+      </svg>`;
+    }
+
+    const seg = document.getElementById('seg'), rows = document.getElementById('rows'), info = document.getElementById('pkgInfo');
+    function render(i, anim) {
+      const p = pacotes[i];
+      seg.dataset.pkg = i;
+      seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+      info.innerHTML = `
+        <h3 class="font-display uppercase text-2xl sm:text-3xl leading-none">${p.titulo}</h3>
+        <p class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold ${p.inclui ? 'text-green-400' : 'text-white/50'}">
+          <i data-lucide="${p.inclui ? 'circle-check' : 'circle-x'}" class="text-lg"></i>${p.desc}</p>`;
+      rows.innerHTML = graus.map((g, k) => `
+        <div class="row">
+          <div class="flex justify-center">${prajied(g.cores)}</div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-base leading-tight">${g.n}</p>
+            <p class="text-white/55 text-xs leading-snug">${g.c}</p>
+          </div>
+          <p class="price text-right ${anim ? 'flash' : ''}"><span class="text-sm text-white/50 font-body font-bold align-top">R$</span>${p.precos[k]}</p>
+        </div>`).join('');
+      lucide.createIcons();
+    }
+    seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) render(+b.dataset.i, true); });
+    render(1);
+
+    // Copiar PIX
+    const toast = document.getElementById('toast');
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const key = document.getElementById('pixKey').textContent.trim();
+      try { await navigator.clipboard.writeText(key); }
+      catch {
+        const t = Object.assign(document.createElement('textarea'), { value: key });
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      const btn = document.getElementById('copyBtn'), html = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="check" class="text-xl"></i> Copiado!'; lucide.createIcons();
+      toast.classList.remove('translate-y-32', 'opacity-0');
+      setTimeout(() => { btn.innerHTML = html; toast.classList.add('translate-y-32', 'opacity-0'); }, 2000);
+    });
+
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
